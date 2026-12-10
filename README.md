@@ -216,12 +216,13 @@ docker run --rm php:8.4-cli -r 'echo "base64:".base64_encode(random_bytes(32)), 
 
 ### Passo 3 — Configurar os segredos no Fly.io
 
-O app `controle-agua-pcpa` já está descrito no `fly.toml`. Defina os dois segredos:
+O app `controle-agua-pcpa` já está descrito no `fly.toml`. Defina os segredos:
 
 ```bash
 fly secrets set \
   APP_KEY='base64:...' \
   DB_URL='postgresql://usuario:senha@ep-xxxxxx.sa-east-1.aws.neon.tech/neondb?sslmode=require' \
+  ADMIN_PASSWORD='...' \
   -a controle-agua-pcpa
 ```
 
@@ -252,7 +253,7 @@ Abra `https://controle-agua-pcpa.fly.dev/login`. Como o banco de produção foi 
 fly ssh console -a controle-agua-pcpa -C "php artisan db:seed --force"
 ```
 
-O seeder é idempotente e cria o administrador inicial, com troca de senha obrigatória no primeiro acesso. As credenciais iniciais não devem ser publicadas no repositório e precisam ser alteradas imediatamente após o primeiro acesso.
+O seeder é idempotente e cria o administrador inicial a partir das variáveis `ADMIN_USERNAME` e `ADMIN_PASSWORD`, com troca de senha obrigatória no primeiro acesso. Defina `ADMIN_PASSWORD` como segredo (nunca no repositório) antes de executar o seeder pela primeira vez.
 
 ### Passo 6 — Domínio próprio (opcional)
 
