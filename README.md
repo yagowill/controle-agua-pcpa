@@ -252,7 +252,7 @@ Abra `https://controle-agua-pcpa.fly.dev/login`. Como o banco de produção foi 
 fly ssh console -a controle-agua-pcpa -C "php artisan db:seed --force"
 ```
 
-O seeder é idempotente e cria `yago.martins / Admin@pcpa2026`, com troca de senha obrigatória no primeiro acesso.
+O seeder é idempotente e cria o administrador inicial, com troca de senha obrigatória no primeiro acesso. As credenciais iniciais não devem ser publicadas no repositório e precisam ser alteradas imediatamente após o primeiro acesso.
 
 ### Passo 6 — Domínio próprio (opcional)
 
